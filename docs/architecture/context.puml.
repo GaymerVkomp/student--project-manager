@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+
+actor "Студент" as Student
+actor "Создатель проекта" as Owner
+
+rectangle "Система управления учебными проектами" as System {
+  component "Веб-приложение" as App
+}
+
+database "База данных проекта" as DB
+
+Student --> App : Работает с проектами и задачами
+Owner --> App : Управляет проектами и командами
+App --> DB : Чтение и запись данных
+
+@enduml
