@@ -1,0 +1,16 @@
+@startuml
+top to bottom direction
+
+actor "Пользователь" as User
+
+rectangle "Система управления учебными проектами" {
+  component "Веб-браузер\nHTML / CSS" as Frontend
+  component "Flask Application\nPython" as Backend
+  database "SQLite\nБаза данных" as Database
+}
+
+User --> Frontend : HTTPS / HTTP
+Frontend --> Backend : HTTP-запросы
+Backend --> Database : SQL-запросы
+
+@enduml
