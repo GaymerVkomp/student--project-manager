@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+actor "Создатель проекта" as Owner
+actor "Участник команды" as Member
+
+rectangle "Система управления учебными проектами" {
+  usecase "Регистрация" as UC1
+  usecase "Авторизация" as UC2
+  usecase "Просмотр профиля" as UC3
+  usecase "Создание проекта" as UC4
+  usecase "Просмотр проектов" as UC5
+  usecase "Редактирование проекта" as UC6
+  usecase "Управление командой" as UC7
+  usecase "Создание задачи" as UC8
+  usecase "Назначение исполнителя" as UC9
+  usecase "Изменение статуса задачи" as UC10
+  usecase "Просмотр прогресса" as UC11
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+
+Owner --> UC6
+Owner --> UC7
+
+Member --> UC8
+Member --> UC9
+Member --> UC10
+Member --> UC11
+
+@enduml
