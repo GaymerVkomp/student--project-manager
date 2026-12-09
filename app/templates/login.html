@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Учебные проекты</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Система управления учебными проектами</h1>
+        <section class="panel">
+            <h2>Вход в систему</h2>
+            <form>
+                <label for="email">Электронная почта</label>
+                <input id="email" type="email" placeholder="Введите почту">
+
+                <label for="password">Пароль</label>
+                <input id="password" type="password" placeholder="Введите пароль">
+
+                <button type="button">Войти</button>
+            </form>
+            <p>Нет аккаунта? Регистрация</p>
+        </section>
+        <a href="/projects">Перейти к проектам (демо)</a>
+    </main>
+</body>
+</html>
