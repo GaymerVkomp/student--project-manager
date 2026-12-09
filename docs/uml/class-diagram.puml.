@@ -1,0 +1,48 @@
+@startuml
+
+class User {
+  +id: int
+  +name: str
+  +email: str
+  +password_hash: str
+}
+
+class Project {
+  +id: int
+  +title: str
+  +description: str
+  +owner_id: int
+}
+
+class Team {
+  +id: int
+  +project_id: int
+  +user_id: int
+  +role: str
+}
+
+class Task {
+  +id: int
+  +project_id: int
+  +title: str
+  +description: str
+  +status: str
+  +assignee_id: int
+  +deadline: date
+}
+
+class Milestone {
+  +id: int
+  +project_id: int
+  +title: str
+  +deadline: date
+}
+
+User "1" -- "0..*" Project : creates
+Project "1" -- "1..*" Team : has
+User "1" -- "0..*" Team : participates
+Project "1" -- "0..*" Task : contains
+User "0..1" -- "0..*" Task : assigned to
+Project "1" -- "0..*" Milestone : contains
+
+@enduml
