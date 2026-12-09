@@ -1,0 +1,36 @@
+@startuml
+
+actor "Участник проекта" as User
+participant "Веб-интерфейс" as UI
+participant "TaskController" as Controller
+participant "TaskService" as Service
+database "SQLite" as DB
+
+User -> UI: Открывает форму создания задачи
+UI --> User: Отображает форму
+
+User -> UI: Вводит название и описание
+UI -> Controller: Отправляет данные задачи
+
+activate Controller
+Controller -> Service: create_task(data)
+
+activate Service
+Service -> Service: Проверка данных
+
+alt Данные корректны
+  Service -> DB: INSERT INTO tasks
+  DB --> Service: task_id
+  Service --> Controller: Задача создана
+  Controller --> UI: Успешный ответ
+  UI --> User: Отображает новую задачу
+else Данные некорректны
+  Service --> Controller: Ошибка валидации
+  Controller --> UI: Сообщение об ошибке
+  UI --> User: Показывает ошибку
+end
+
+deactivate Service
+deactivate Controller
+
+@enduml
