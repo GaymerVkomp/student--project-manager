@@ -15,3 +15,24 @@
 Скриншоты подтверждённых запусков сохраняются в этом каталоге после получения
 результатов CI и выпуска. Не использовать изображение как доказательство
 непроведённой репетиции или проверки.
+
+## Зафиксированная цепочка (22.12.2026)
+
+- [PR #39](https://github.com/GaymerVkomp/student--project-manager/pull/39).
+- [Первоначальный запуск CI](https://github.com/GaymerVkomp/student--project-manager/actions/runs/51029114697):
+  Ruff, pytest и сборка Docker прошли; HTTP-проверка получила сброс соединения при старте.
+- [Исправляющий коммит f5df508](https://github.com/GaymerVkomp/student--project-manager/commit/f5df508):
+  HTTP-проверка повторяет попытки до готовности контейнера.
+- [Успешный запуск CI](https://github.com/GaymerVkomp/student--project-manager/actions/runs/51029865883):
+  все обязательные проверки успешны, включая сборку и запуск контейнера.
+- [Защита main](https://github.com/GaymerVkomp/student--project-manager/settings/branches):
+  merge блокируется без хотя бы одного одобрения с правом записи и зелёного CI.
+
+### Скриншоты
+
+![PR #39: зелёный CI, merge блокирует отсутствие ревью](pr39-ci-protection.jpg)
+
+![GitHub Actions: успешные Ruff, pytest, Docker build и smoke test](ci-docker-success.jpg)
+
+Прилагаются результаты конкретного запуска для коммита f5df508. Сборка артефактов
+для main, окончательный тег и опубликованный релиз остаются до одобрения и merge.
