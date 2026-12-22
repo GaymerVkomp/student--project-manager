@@ -1,0 +1,9 @@
+app/models.py:6:7: D101 Missing docstring in public class
+app/models.py:13:7: D101 Missing docstring in public class
+app/models.py:21:7: D101 Missing docstring in public class
+app/services/project_service.py:4:7: D101 Missing docstring in public class
+app/services/task_service.py:5:7: D101 Missing docstring in public class
+app/strategies/task_sorting.py:6:7: D101 Missing docstring in public class
+app/strategies/task_sorting.py:12:7: D101 Missing docstring in public class
+app/strategies/task_sorting.py:17:7: D101 Missing docstring in public class
+Found 8 errors.

@@ -1,28 +1,27 @@
-
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, Response, redirect, render_template, url_for
 
 app = Flask(__name__)
 
 
 @app.route("/")
-def index():
+def index() -> Response:
     return redirect(url_for("login"))
 
 
 @app.route("/login")
-def login():
+def login() -> str:
     return render_template("login.html")
 
 
 @app.route("/projects")
-def projects():
+def projects() -> str:
     return render_template("projects.html")
 
 
 @app.route("/tasks")
-def tasks():
+def tasks() -> str:
     return render_template("tasks.html")
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

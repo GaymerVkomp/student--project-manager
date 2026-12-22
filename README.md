@@ -74,3 +74,61 @@ Ooooo, moya oborona
 - Изменения в основную ветку вносятся через Pull Request.
 - Перед слиянием изменений проводится проверка другим участником команды.
 - Задачи учитываются в GitHub Projects.
+
+
+## Запуск прототипа
+
+Используйте Python 3.12. В виртуальном окружении из корня проекта выполните следующие команды.
+
+    python -m pip install -r requirements-dev.txt
+    python -m flask --app app.main run
+
+Откройте http://127.0.0.1:5000/login. Экраны проектов и задач демонстрационные. Сервисы работают в памяти и пока не подключены к формам.
+
+## Проверка
+
+    python -m pytest -q
+
+Результаты приведены в [отчёте](docs/testing/coverage.md).
+
+## Запуск через Docker
+
+    docker build -t student-project-manager .
+    docker run --rm -p 127.0.0.1:5000:5000 student-project-manager
+
+
+## Документация
+
+[Трассировка](docs/requirements/traceability.md) · [Проверка требований](docs/requirements/review-protocol.md) · [Отчёт Ruff](docs/quality/profile.md) · [Технический долг](docs/debt/registry.md)
+
+Диаграммы показывают проектное решение. Хранение в SQLite и подключение форм к сервисам пока запланированы.
+
+### Контекст
+
+![Контекст](docs/architecture/context.png)
+
+[Исходник PlantUML](docs/architecture/context.puml)
+
+### Контейнеры
+
+![Контейнеры](docs/architecture/containers.png)
+
+[Исходник PlantUML](docs/architecture/containers.puml)
+
+### Варианты использования
+
+![Варианты использования](docs/uml/use-cases.png)
+
+[Исходник PlantUML](docs/uml/use-cases.puml)
+
+### Классы
+
+![Классы](docs/uml/class-diagram.png)
+
+[Исходник PlantUML](docs/uml/class-diagram.puml)
+
+### Создание задачи
+
+![Создание задачи](docs/uml/task-creation-sequence.png)
+
+[Исходник PlantUML](docs/uml/task-creation-sequence.puml)
