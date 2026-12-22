@@ -1,25 +1,21 @@
-Трассировка требований
+# Связь требований с задачами
 
-Проект: Система управления учебными проектами
+Номера совпадают с бэклогом GitHub. В [восьми сценариях](user-stories.md) разобрана часть историй. Ссылки на макеты и сервисы показывают промежуточный результат. Полный сценарий через браузер ещё требует проверки.
 
-История| Требования SRS| GitHub Issue| Планируемая ветка
-US-01 Регистрация| ФТ-1| #TBD| feature/US-01-registration
-US-02 Авторизация| ФТ-2| #TBD| feature/US-02-authentication
-US-03 Создание проекта| ФТ-4| #TBD| feature/US-03-create-project
-US-04 Просмотр проектов| ФТ-6| #TBD| feature/US-04-project-list
-US-05 Управление участниками| ФТ-7, ФТ-8, ФТ-9| #TBD| feature/US-05-team-management
-US-06 Создание задачи| ФТ-10| #TBD| feature/US-06-create-task
-US-07 Назначение исполнителя| ФТ-11| #TBD| feature/US-07-assign-user
-US-08 Изменение статуса| ФТ-12| #TBD| feature/US-08-task-status
-
-Правило трассировки
-
-1. Каждая пользовательская история должна быть связана с одним или несколькими требованиями SRS.
-2. Для каждой истории создаётся GitHub Issue.
-3. Для реализации Issue создаётся отдельная ветка.
-4. При открытии Pull Request указывается связь с задачей через конструкцию "Closes #N".
-5. После реализации в таблицу добавляется ссылка на фактический коммит.
-
-Примечание
-
-На момент подготовки документа ветки и коммиты могут ещё не существовать. Они указаны как планируемые. После начала реализации необходимо заменить "#TBD" реальными номерами Issues и добавить ссылки на коммиты.
+| История | SRS | Задача | Подтверждённый результат |
+|---|---|---|---|
+| US-01 · Регистрация | ФТ-1 | [#11](https://github.com/GaymerVkomp/student--project-manager/issues/11) | Реализация не подтверждена |
+| US-02 · Вход | ФТ-2 | [#12](https://github.com/GaymerVkomp/student--project-manager/issues/12) | Экран входа [cabcbaa](https://github.com/GaymerVkomp/student--project-manager/commit/cabcbaa19669052003eaed35439ef0cf8ae6167d) |
+| US-03 · Профиль | ФТ-3 | [#13](https://github.com/GaymerVkomp/student--project-manager/issues/13) | Реализация не подтверждена |
+| US-04 · Создание проекта | ФТ-4 | [#14](https://github.com/GaymerVkomp/student--project-manager/issues/14) | Создание в памяти [33f22ec](https://github.com/GaymerVkomp/student--project-manager/commit/33f22eca4d013f4f7b9b9719478d224d43683ece) |
+| US-05 · Редактирование проекта | ФТ-5 | [#15](https://github.com/GaymerVkomp/student--project-manager/issues/15) | Реализация не подтверждена |
+| US-06 · Список проектов | ФТ-6 | [#16](https://github.com/GaymerVkomp/student--project-manager/issues/16) | Экран [5abb60f](https://github.com/GaymerVkomp/student--project-manager/commit/5abb60f8eb1a00345b0303a8ded3f797fec261bd) и список в памяти [33f22ec](https://github.com/GaymerVkomp/student--project-manager/commit/33f22eca4d013f4f7b9b9719478d224d43683ece) |
+| US-07 · Приглашение участника | ФТ-7 | [#17](https://github.com/GaymerVkomp/student--project-manager/issues/17) | Реализация не подтверждена |
+| US-08 · Удаление участника | ФТ-8 | [#18](https://github.com/GaymerVkomp/student--project-manager/issues/18) | Реализация не подтверждена |
+| US-09 · Роль участника | ФТ-9 | [#19](https://github.com/GaymerVkomp/student--project-manager/issues/19) | Реализация не подтверждена |
+| US-10 · Создание задачи | ФТ-10 | [#20](https://github.com/GaymerVkomp/student--project-manager/issues/20) | Создание в памяти [33f22ec](https://github.com/GaymerVkomp/student--project-manager/commit/33f22eca4d013f4f7b9b9719478d224d43683ece) |
+| US-11 · Назначение исполнителя | ФТ-11 | [#21](https://github.com/GaymerVkomp/student--project-manager/issues/21) | Только отображение [8bc3f5f](https://github.com/GaymerVkomp/student--project-manager/commit/8bc3f5f745a2d127bb12e58cda5d6a37ac417653) |
+| US-12 · Изменение статуса | ФТ-12 | [#22](https://github.com/GaymerVkomp/student--project-manager/issues/22) | Только отображение [8bc3f5f](https://github.com/GaymerVkomp/student--project-manager/commit/8bc3f5f745a2d127bb12e58cda5d6a37ac417653) |
+| US-13 · Срок задачи | ФТ-13 | [#23](https://github.com/GaymerVkomp/student--project-manager/issues/23) | Реализация не подтверждена |
+| US-14 · Прогресс проекта | ФТ-14 | [#24](https://github.com/GaymerVkomp/student--project-manager/issues/24) | Реализация не подтверждена |
+| US-15 · Уведомления | ФТ-15 | [#25](https://github.com/GaymerVkomp/student--project-manager/issues/25) | Реализация не подтверждена |
