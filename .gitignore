@@ -33,3 +33,9 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local SQLite database and session key
+instance/
+*.sqlite3
+*.sqlite3-*
+.secret-key
