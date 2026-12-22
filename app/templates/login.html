@@ -1,29 +1,23 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход — Учебные проекты</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <main class="container">
-        <h1>Система управления учебными проектами</h1>
-        <section class="panel">
-            <h2>Вход в систему</h2>
-            <form>
-                <label for="email">Электронная почта</label>
-                <input id="email" type="email" placeholder="Введите почту">
-
-                <label for="password">Пароль</label>
-                <input id="password" type="password" placeholder="Введите пароль">
-
-                <button type="button">Войти</button>
-            </form>
-            <p>Нет аккаунта? Регистрация</p>
-        </section>
-        <a href="/projects">Перейти к проектам (демо)</a>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}{{ "Регистрация" if registration else "Вход" }} — Учебные проекты{% endblock %}
+{% block content %}
+<h1>Система управления учебными проектами</h1>
+<section class="panel">
+    <h2>{{ "Создать аккаунт" if registration else "Вход в систему" }}</h2>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if registration %}
+        <label for="username">Имя</label>
+        <input id="username" name="username" required maxlength="100" autocomplete="name">
+        {% endif %}
+        <label for="email">Электронная почта</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+        <label for="password">Пароль{% if registration %} (от 8 символов){% endif %}</label>
+        <input id="password" name="password" type="password" required maxlength="128"
+               {% if registration %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+        <button type="submit">{{ "Зарегистрироваться" if registration else "Войти" }}</button>
+    </form>
+    {% if registration %}<p>Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+    {% else %}<p>Нет аккаунта? <a href="{{ url_for('register') }}">Регистрация</a></p>{% endif %}
+</section>
+{% endblock %}

@@ -1,31 +1,24 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проекты</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <main class="container">
-        <h1>Мои проекты</h1>
-
-        <section class="panel">
-            <h2>Система управления учебными проектами</h2>
-            <p>Участники: 2</p>
-            <p>Статус: В разработке</p>
-            <a href="/tasks">Открыть задачи</a>
-        </section>
-
-        <section class="panel">
-            <h2>Другой учебный проект</h2>
-            <p>Участники: 3</p>
-            <p>Статус: Планирование</p>
-        </section>
-
-        <button type="button">Создать проект</button>
-        <p><a href="/login">Вернуться ко входу</a></p>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Мои проекты{% endblock %}
+{% block content %}
+<h1>Мои проекты</h1>
+{% for project in projects %}
+<section class="panel">
+    <h2><a href="{{ url_for('tasks', project_id=project.id) }}">{{ project.name }}</a></h2>
+    <p>{{ project.description or "Без описания" }}</p>
+    <p>Участники: {{ project.member_count }} · {{ roles[project.role] }}</p>
+    <a href="{{ url_for('tasks', project_id=project.id) }}">Открыть задачи</a>
+</section>
+{% else %}<p>У вас пока нет проектов. Создайте первый или попросите добавить вас в команду.</p>{% endfor %}
+<section class="panel">
+    <h2>Создать проект</h2>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="name">Название проекта</label>
+        <input id="name" name="name" required maxlength="150">
+        <label for="description">Описание</label>
+        <textarea id="description" name="description" rows="3" maxlength="2000"></textarea>
+        <button type="submit">Создать проект</button>
+    </form>
+</section>
+{% endblock %}
