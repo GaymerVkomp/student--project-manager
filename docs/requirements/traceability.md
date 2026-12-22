@@ -19,3 +19,20 @@
 | US-13 · Срок задачи | ФТ-13 | [#23](https://github.com/GaymerVkomp/student--project-manager/issues/23) | Реализация не подтверждена |
 | US-14 · Прогресс проекта | ФТ-14 | [#24](https://github.com/GaymerVkomp/student--project-manager/issues/24) | Реализация не подтверждена |
 | US-15 · Уведомления | ФТ-15 | [#25](https://github.com/GaymerVkomp/student--project-manager/issues/25) | Реализация не подтверждена |
+
+## Дополнение ЛР-9: проверка веб-версии
+
+Выше сохранена трассировка состояния после ЛР-8. В ветке доработки функциональности
+маршруты Flask, формы и SQLite реализуют ФТ-1–ФТ-15; результаты подтверждаются
+новыми интеграционными сценариями в [tests/test_web.py](../../tests/test_web.py).
+
+| ФТ | Проверка |
+|---|---|
+| 1–3 | test_registration_login_profile_and_password_hash |
+| 4–6 | test_project_validation_permissions_and_edit |
+| 7–9 | test_members_roles_and_removal |
+| 10–15 | test_tasks_assignment_deadline_progress_and_notifications |
+| НФТ-3, 4, 5, 6 | Хеш пароля, права доступа, сохранение после повторного запуска, валидация полей и CSRF |
+
+НФТ-1 и НФТ-2 (нагрузка) не измерены. Адаптивный CSS предусматривает узкие экраны;
+фактическую проверку НФТ-7 необходимо показать на защите.
