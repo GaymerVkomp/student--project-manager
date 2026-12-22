@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h1>Профиль</h1>
+<section class="panel">
+    <h2>{{ g.user.username }}</h2>
+    <p>{{ g.user.email }}</p>
+</section>
+<h2>Уведомления</h2>
+{% for item in notifications %}
+<section class="panel"><p>{{ item.message }}{% if not item.seen %} · Новое{% endif %}</p></section>
+{% else %}<p>Уведомлений пока нет.</p>{% endfor %}
+{% if notifications %}
+<form method="post" action="{{ url_for('read_notifications') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button>Отметить прочитанными</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -16,5 +16,25 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: ruff check app tests
       - run: ruff format --check app tests
-      - run: python -m pytest -q
-      - run: docker build -t student-project-manager .
+      - run: python -m pytest -q --cov=app --cov-report=term-missing
+      - name: Build container
+        run: docker build -t student-project-manager:v1.0.0 .
+      - name: Smoke test container
+        run: |
+          docker run -d --name student-smoke -p 127.0.0.1:5000:5000 student-project-manager:v1.0.0
+          trap 'docker logs student-smoke; docker rm -f student-smoke' EXIT
+          curl --retry 15 --retry-all-errors --retry-delay 1 --connect-timeout 2 --max-time 5 --fail http://127.0.0.1:5000/health
+          curl --fail http://127.0.0.1:5000/login
+      - name: Package release artifacts
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist
+          git archive --format=zip --output=dist/student-project-manager.zip HEAD
+          docker save student-project-manager:v1.0.0 | gzip > dist/student-project-manager-image.tar.gz
+      - name: Upload release artifacts
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-project-manager-${{ github.sha }}
+          path: dist/
+          retention-days: 30
