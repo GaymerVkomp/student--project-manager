@@ -2,7 +2,7 @@ from app.models import Project
 
 
 class ProjectService:
-    def __init__(self):
+    def __init__(self) -> None:
         self._projects: list[Project] = []
         self._next_id = 1
 

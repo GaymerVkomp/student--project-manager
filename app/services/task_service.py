@@ -3,7 +3,7 @@ from app.strategies.task_sorting import TaskSortStrategy
 
 
 class TaskService:
-    def __init__(self):
+    def __init__(self) -> None:
         self._tasks: list[Task] = []
         self._next_id = 1
 
