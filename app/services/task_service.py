@@ -1,4 +1,3 @@
-
 from app.models import Task
 from app.strategies.task_sorting import TaskSortStrategy
 
@@ -17,9 +16,15 @@ class TaskService:
         if not title.strip():
             raise ValueError("Название задачи не может быть пустым")
 
+        if project_id <= 0:
+            raise ValueError("Идентификатор проекта должен быть положительным")
+
+        if not 1 <= priority <= 5:
+            raise ValueError("Приоритет должен быть от 1 до 5")
+
         task = Task(
             id=self._next_id,
-            title=title,
+            title=title.strip(),
             project_id=project_id,
             priority=priority,
         )

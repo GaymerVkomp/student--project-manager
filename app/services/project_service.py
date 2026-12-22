@@ -1,4 +1,3 @@
-
 from app.models import Project
 
 
@@ -16,9 +15,12 @@ class ProjectService:
         if not name.strip():
             raise ValueError("Название проекта не может быть пустым")
 
+        if owner_id <= 0:
+            raise ValueError("Идентификатор владельца должен быть положительным")
+
         project = Project(
             id=self._next_id,
-            name=name,
+            name=name.strip(),
             description=description,
             owner_id=owner_id,
         )

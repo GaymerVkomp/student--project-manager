@@ -74,3 +74,24 @@ Ooooo, moya oborona
 - Изменения в основную ветку вносятся через Pull Request.
 - Перед слиянием изменений проводится проверка другим участником команды.
 - Задачи учитываются в GitHub Projects.
+
+
+## Запуск прототипа
+
+Используйте Python 3.12. В виртуальном окружении из корня проекта выполните следующие команды.
+
+    python -m pip install -r requirements-dev.txt
+    python -m flask --app app.main run
+
+Откройте http://127.0.0.1:5000/login. Экраны проектов и задач демонстрационные. Сервисы работают в памяти и пока не подключены к формам.
+
+## Проверка
+
+    python -m pytest -q
+
+Результаты приведены в [отчёте](docs/testing/coverage.md).
+
+## Запуск через Docker
+
+    docker build -t student-project-manager .
+    docker run --rm -p 127.0.0.1:5000:5000 student-project-manager
